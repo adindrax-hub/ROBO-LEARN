@@ -8,7 +8,6 @@
     <title>ROBOLEARN | Login Sistem</title>
     
     <!-- Tailwind CSS CDN & Fonts -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     
@@ -23,6 +22,7 @@
             -webkit-text-fill-color: #1e293b !important;
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/robolearn-app.css') }}?v={{ is_file(public_path('css/robolearn-app.css')) ? filemtime(public_path('css/robolearn-app.css')) : 0 }}">
 </head>
 <body class="antialiased bg-white text-slate-800">
     {{ $slot }}

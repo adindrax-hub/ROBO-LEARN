@@ -12,13 +12,16 @@ use Illuminate\Support\Str;
  */
 class UserFactory extends Factory
 {
+    protected $model = User::class;
+
     /**
      * The current password being used by the factory.
      */
     protected static ?string $password;
 
     /**
-     * Define the model's default state.
+     * Default: akun siswa. Factory berjalan tanpa mass-assignment guard,
+     * jadi kolom `role` (yang sengaja tidak fillable) tetap bisa diisi di sini.
      *
      * @return array<string, mixed>
      */
@@ -26,20 +29,29 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
+            'username' => fake()->unique()->userName(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'role' => 'siswa',
             'remember_token' => Str::random(10),
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
     public function unverified(): static
     {
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
         ]);
+    }
+
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => ['role' => 'admin']);
+    }
+
+    public function guru(): static
+    {
+        return $this->state(fn (array $attributes) => ['role' => 'guru']);
     }
 }

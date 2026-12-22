@@ -4,7 +4,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ROBO-LEARN | Eksplorasi IoT & Robotika Tanpa Hambatan Sintaks</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     
@@ -45,6 +44,7 @@
             transform: translateY(-3px);
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/robolearn-public.css') }}?v={{ is_file(public_path('css/robolearn-public.css')) ? filemtime(public_path('css/robolearn-public.css')) : 0 }}">
 </head>
 <body class="bg-[#F8FAFC] text-slate-800 antialiased selection:bg-blue-600 selection:text-white relative overflow-x-hidden">
 
@@ -131,7 +131,7 @@
 
             <div class="flex items-center gap-2 text-xs text-slate-500 pt-1 font-medium">
                 <span class="material-symbols-outlined text-base text-slate-400">desktop_windows</span>
-                <span>Tanpa instalasi IDE di komputer siswa.</span>
+                <span>Tidak perlu memasang IDE untuk mencoba simulasi.</span>
             </div>
         </div>
 
@@ -141,7 +141,7 @@
                 
                 <div class="flex justify-between items-center mb-4">
                     <span class="font-mono text-[11px] font-bold text-slate-500 uppercase tracking-wider">LAB / LENGAN ROBOT 4-AXIS</span>
-                    <span class="bg-white text-slate-500 border border-slate-200 font-mono text-[9px] font-bold px-2.5 py-1 rounded-md uppercase">ILUSTRASI</span>
+                    <span class="bg-white text-slate-500 border border-slate-200 font-mono text-[11px] font-bold px-2.5 py-1 rounded-md uppercase">ILUSTRASI</span>
                 </div>
 
                 <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-indigo-50 shadow-inner relative flex flex-col items-center justify-center min-h-[300px] overflow-hidden">
@@ -168,10 +168,10 @@
                         </svg>
 
                         <!-- Labels Coordinate Points -->
-                        <span class="absolute -bottom-2 left-6 bg-white border border-slate-200 text-slate-600 font-mono text-[9px] font-bold px-2 py-0.5 rounded shadow-sm">01 · Base</span>
-                        <span class="absolute top-1/2 -left-6 bg-white border border-slate-200 text-slate-600 font-mono text-[9px] font-bold px-2 py-0.5 rounded shadow-sm">02 · Shoulder</span>
-                        <span class="absolute top-2 left-1/2 bg-white border border-slate-200 text-slate-600 font-mono text-[9px] font-bold px-2 py-0.5 rounded shadow-sm">03 · Elbow</span>
-                        <span class="absolute top-1/3 -right-6 bg-white border border-slate-200 text-slate-600 font-mono text-[9px] font-bold px-2 py-0.5 rounded shadow-sm">04 · Wrist</span>
+                        <span class="absolute -bottom-2 left-6 bg-white border border-slate-200 text-slate-600 font-mono text-[11px] font-bold px-2 py-0.5 rounded shadow-sm">01 · Base</span>
+                        <span class="absolute top-1/2 -left-6 bg-white border border-slate-200 text-slate-600 font-mono text-[11px] font-bold px-2 py-0.5 rounded shadow-sm">02 · Shoulder</span>
+                        <span class="absolute top-2 left-1/2 bg-white border border-slate-200 text-slate-600 font-mono text-[11px] font-bold px-2 py-0.5 rounded shadow-sm">03 · Elbow</span>
+                        <span class="absolute top-1/3 -right-6 bg-white border border-slate-200 text-slate-600 font-mono text-[11px] font-bold px-2 py-0.5 rounded shadow-sm">04 · Wrist</span>
                     </div>
                 </div>
 
@@ -182,7 +182,7 @@
                         <span class="material-symbols-outlined text-blue-600">arrow_forward</span>
                         <div>
                             <p class="text-xs font-bold text-slate-900">Satu blok. Satu gerakan.</p>
-                            <p class="text-[10px] text-slate-500">Logika jadi lebih mudah dipahami.</p>
+                            <p class="text-[11px] text-slate-500">Logika jadi lebih mudah dipahami.</p>
                         </div>
                     </div>
                 </div>
@@ -199,7 +199,7 @@
                 </div>
                 <div>
                     <h3 class="font-bold text-xs text-slate-900">Susun logika</h3>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Pemrograman visual dengan Blockly</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Pratinjau pemrograman visual berbasis blok</p>
                 </div>
             </div>
             <div class="flex items-center gap-3 group">
@@ -249,7 +249,7 @@
                         <span class="material-symbols-outlined text-slate-600 text-base">code</span>
                         <span>Berhadapan dengan sintaks</span>
                     </div>
-                    <span class="font-mono text-[10px] text-slate-400 font-semibold uppercase">ARDUINO IDE / C++</span>
+                    <span class="font-mono text-[11px] text-slate-400 font-semibold uppercase">ARDUINO IDE / C++</span>
                 </div>
                 
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 font-mono text-xs text-slate-700 space-y-1.5 shadow-inner">
@@ -268,7 +268,7 @@
                         <span class="material-symbols-outlined text-indigo-600 text-base">extension</span>
                         <span>Mulai dari logika visual</span>
                     </div>
-                    <span class="font-mono text-[10px] text-indigo-400 font-semibold uppercase">ROBO-LEARN / BLOCKLY</span>
+                    <span class="font-mono text-[11px] text-indigo-400 font-semibold uppercase">ROBO-LEARN / BLOCKLY</span>
                 </div>
 
                 <div class="bg-white p-5 rounded-2xl border border-indigo-50 space-y-2.5 shadow-sm">
@@ -292,7 +292,7 @@
                 <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Susun bloknya. Pahami geraknya.</h2>
                 <p class="text-xs text-slate-500 mt-2 max-w-xl">Perintah yang bisa dilihat, dipindahkan, dan dirangkai. Mulai dari satu gerakan sederhana, lalu jelajahi pola yang lebih kompleks.</p>
             </div>
-            <span class="hidden md:flex items-center gap-1.5 bg-slate-100 border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg text-[10px] font-mono font-bold uppercase">
+            <span class="hidden md:flex items-center gap-1.5 bg-slate-100 border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase">
                 <span class="material-symbols-outlined text-sm">center_focus_weak</span> PRATINJAU EDUKATIF
             </span>
         </div>
@@ -303,12 +303,12 @@
                 <div class="flex items-center gap-2 font-bold text-slate-800">
                     <span class="material-symbols-outlined text-blue-600 text-base">widgets</span> Belajar Coding <span class="text-slate-400 font-normal">/ Contoh: urutan gerak dasar</span>
                 </div>
-                <span class="text-slate-400 font-mono text-[10px] uppercase font-semibold">CONTOH BLOK • TIDAK DIEKSEKUSI</span>
+                <span class="text-slate-400 font-mono text-[11px] uppercase font-semibold">CONTOH BLOK • TIDAK DIEKSEKUSI</span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12">
                 <div class="lg:col-span-3 bg-slate-50/50 p-6 border-r border-slate-200 space-y-4 text-xs font-semibold">
-                    <p class="font-mono text-[10px] font-bold text-slate-400 uppercase tracking-wider">KATEGORI BLOK</p>
+                    <p class="font-mono text-[11px] font-bold text-slate-400 uppercase tracking-wider">KATEGORI BLOK</p>
                     <div class="bg-blue-100/80 text-blue-700 px-3.5 py-2.5 rounded-xl cursor-pointer">■ Gerakan</div>
                     <div class="text-slate-600 px-3.5 py-2 hover:bg-slate-100 rounded-xl cursor-pointer">■ Logika</div>
                     <div class="text-slate-600 px-3.5 py-2 hover:bg-slate-100 rounded-xl cursor-pointer">■ Pengulangan</div>
@@ -319,7 +319,7 @@
                 </div>
 
                 <div class="lg:col-span-5 p-8 bg-slate-50/20 border-r border-slate-200 flex flex-col items-center justify-center space-y-2">
-                    <span class="font-mono text-[9px] text-slate-400 uppercase tracking-wider mb-2">AREA KERJA / CONTOH URUTAN</span>
+                    <span class="font-mono text-[11px] text-slate-400 uppercase tracking-wider mb-2">AREA KERJA / CONTOH URUTAN</span>
                     <div class="bg-purple-600 text-white font-mono text-xs px-5 py-2.5 rounded-xl shadow-sm w-full max-w-xs">ketika program dimulai</div>
                     <div class="bg-blue-600 text-white font-mono text-xs px-5 py-2.5 rounded-xl shadow-sm w-full max-w-xs">gerakkan base ke 90°</div>
                     <div class="bg-blue-600 text-white font-mono text-xs px-5 py-2.5 rounded-xl shadow-sm w-full max-w-xs">gerakkan shoulder ke 45°</div>
@@ -346,7 +346,7 @@
                 </div>
             </div>
             
-            <div class="bg-slate-50 px-6 py-2.5 border-t border-slate-200 text-[10px] text-slate-400 flex items-center gap-1.5 font-medium">
+            <div class="bg-slate-50 px-6 py-2.5 border-t border-slate-200 text-[11px] text-slate-400 flex items-center gap-1.5 font-medium">
                 <span class="material-symbols-outlined text-xs">info</span> Ilustrasi alur belajar, bukan koneksi atau eksekusi robot secara langsung.
             </div>
         </div>
@@ -359,9 +359,9 @@
                         <span class="material-symbols-outlined text-xl">widgets</span>
                     </div>
                     <div>
-                        <span class="font-mono text-[9px] font-bold text-blue-600 uppercase">MULAI DARI LOGIKA</span>
+                        <span class="font-mono text-[11px] font-bold text-blue-600 uppercase">MULAI DARI LOGIKA</span>
                         <h4 class="font-bold text-sm text-slate-900 group-hover:text-blue-600 transition">Belajar Coding</h4>
-                        <p class="text-xs text-slate-500 mt-0.5">Bangun pemahaman logika dengan merangkai blok perintah.</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Kenali struktur program ESP32 lewat pratinjau blok perintah.</p>
                     </div>
                 </div>
                 <span class="material-symbols-outlined text-blue-600">north_east</span>
@@ -373,7 +373,7 @@
                         <span class="material-symbols-outlined text-xl">gamepad</span>
                     </div>
                     <div>
-                        <span class="font-mono text-[9px] font-bold text-indigo-600 uppercase">LANJUT KE PRAKTIK</span>
+                        <span class="font-mono text-[11px] font-bold text-indigo-600 uppercase">LANJUT KE PRAKTIK</span>
                         <h4 class="font-bold text-sm text-slate-900 group-hover:text-indigo-600 transition">Gerakkan Robot</h4>
                         <p class="text-xs text-slate-500 mt-0.5">Eksplorasi kendali servo dan rangkai urutan gerakan robot.</p>
                     </div>
@@ -412,13 +412,13 @@
                                 <span class="text-xs">← · · · →</span>
                                 <span class="material-symbols-outlined text-xl">precision_manufacturing</span>
                             </div>
-                            <p class="font-mono text-[10px] font-bold text-blue-600 uppercase">BROWSER ↔ WEBSOCKET ↔ ROBOT</p>
-                            <p class="text-[10px] text-slate-400">Ilustrasi jalur komunikasi</p>
+                            <p class="font-mono text-[11px] font-bold text-blue-600 uppercase">BROWSER ↔ WEBSOCKET ↔ ESP32</p>
+                            <p class="text-[11px] text-slate-400">Ilustrasi jalur komunikasi</p>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900">Kendali Jarak Jauh Real-Time</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Kirim perintah dari browser ke robot melalui WebSockets dengan latensi minimal untuk praktik yang responsif.</p>
+                        <h3 class="text-lg font-bold text-slate-900">Kendali Robot via Browser</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">Hubungkan browser ke ESP32 lewat WebSocket di jaringan WiFi lokal dan gerakkan keempat servo secara langsung. Firmware contoh disertakan.</p>
                     </div>
-                    <div class="pt-4 border-t border-slate-100 flex items-center gap-1.5 text-blue-600 font-mono text-[10px] font-bold">
+                    <div class="pt-4 border-t border-slate-100 flex items-center gap-1.5 text-blue-600 font-mono text-[11px] font-bold">
                         <span class="material-symbols-outlined text-sm">wifi</span> KENDALI VIA BROWSER
                     </div>
                 </div>
@@ -433,19 +433,19 @@
                                 <span class="text-xs">→</span>
                                 <span class="material-symbols-outlined text-xl">description</span>
                             </div>
-                            <p class="font-mono text-[10px] font-bold text-blue-600 uppercase">BLOK → KOMPILASI OTOMATIS</p>
+                            <p class="font-mono text-[11px] font-bold text-blue-600 uppercase">BLOK → KODE → ESP32</p>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900">One-Click Compiler</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Susunan blok dikompilasi otomatis di latar belakang. Siswa tetap fokus pada logika, bukan langkah kompilasi manual.</p>
+                        <h3 class="text-lg font-bold text-slate-900">Panduan Firmware ESP32</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">Contoh program ESP32 dengan ESP32Servo disertai langkah unggah lewat Arduino IDE, agar siswa tetap fokus pada logika gerak.</p>
                     </div>
-                    <div class="pt-4 border-t border-slate-100 flex items-center gap-1.5 text-blue-600 font-mono text-[10px] font-bold">
-                        <span class="material-symbols-outlined text-sm">send</span> KOMPILASI DI LATAR BELAKANG
+                    <div class="pt-4 border-t border-slate-100 flex items-center gap-1.5 text-blue-600 font-mono text-[11px] font-bold">
+                        <span class="material-symbols-outlined text-sm">send</span> LANGKAH UNGGAH FIRMWARE
                     </div>
                 </div>
 
                 <div class="bg-white text-slate-900 p-7 rounded-3xl space-y-6 flex flex-col justify-between hover-lift shadow-lg">
                     <div class="space-y-5">
-                        <div class="bg-[#EEF2FF] p-5 rounded-2xl space-y-2 border border-indigo-50 font-mono text-[10px]">
+                        <div class="bg-[#EEF2FF] p-5 rounded-2xl space-y-2 border border-indigo-50 font-mono text-[11px]">
                             <p class="text-slate-400 font-bold uppercase mb-1">CONTOH LANGKAH MAKRO</p>
                             <div class="bg-white p-2 rounded border border-slate-200 flex justify-between">
                                 <span class="text-blue-600 font-bold">01 Base 90°</span>
@@ -459,7 +459,7 @@
                         <h3 class="text-lg font-bold text-slate-900">Latihan Makro</h3>
                         <p class="text-xs text-slate-500 leading-relaxed">Rekam langkah koordinat servo menjadi urutan gerak, lalu jalankan berulang untuk mempelajari pola dan konsistensi.</p>
                     </div>
-                    <div class="pt-4 border-t border-slate-100 flex items-center gap-1.5 text-blue-600 font-mono text-[10px] font-bold">
+                    <div class="pt-4 border-t border-slate-100 flex items-center gap-1.5 text-blue-600 font-mono text-[11px] font-bold">
                         <span class="material-symbols-outlined text-sm">repeat</span> REKAM LANGKAH, ULANGI GERAK
                     </div>
                 </div>
@@ -516,7 +516,7 @@
                         <span class="material-symbols-outlined text-2xl">school</span>
                     </div>
                     <div>
-                        <span class="font-mono text-[10px] font-bold text-blue-600 uppercase">UNTUK SISWA</span>
+                        <span class="font-mono text-[11px] font-bold text-blue-600 uppercase">UNTUK SISWA</span>
                         <h3 class="font-bold text-lg text-slate-900">Berani mencoba sejak awal.</h3>
                     </div>
                 </div>
@@ -542,14 +542,14 @@
                         <span class="material-symbols-outlined text-2xl">co_present</span>
                     </div>
                     <div>
-                        <span class="font-mono text-[10px] font-bold text-lime-700 uppercase">UNTUK GURU & INSTRUKTUR</span>
+                        <span class="font-mono text-[11px] font-bold text-lime-700 uppercase">UNTUK GURU & INSTRUKTUR</span>
                         <h3 class="font-bold text-lg text-slate-900">Fokus membimbing, bukan instalasi.</h3>
                     </div>
                 </div>
                 <ul class="space-y-3 text-xs text-slate-600">
                     <li class="flex items-center gap-2.5">
                         <span class="material-symbols-outlined text-blue-600 text-sm">check</span>
-                        Tidak perlu memasang IDE pada setiap PC siswa.
+                        Simulasi berjalan di browser tanpa instalasi tambahan.
                     </li>
                     <li class="flex items-center gap-2.5">
                         <span class="material-symbols-outlined text-blue-600 text-sm">check</span>
@@ -573,7 +573,7 @@
                     <span class="material-symbols-outlined text-lime-300 text-5xl">precision_manufacturing</span>
                 </div>
                 <div class="space-y-2">
-                    <span class="font-mono text-[10px] font-bold tracking-wider text-blue-200 uppercase">IDE BERIKUTNYA ADA DI TANGANMU</span>
+                    <span class="font-mono text-[11px] font-bold tracking-wider text-blue-200 uppercase">IDE BERIKUTNYA ADA DI TANGANMU</span>
                     <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight">Siap membuat gerakan pertamamu?</h2>
                     <p class="text-blue-100 text-xs">Bawa rasa ingin tahumu ke dashboard ROBO-LEARN.</p>
                 </div>
@@ -583,7 +583,7 @@
                 <a href="{{ route('simulasi') }}" class="bg-lime-300 hover:bg-lime-400 text-slate-900 font-extrabold text-xs px-7 py-4 rounded-xl shadow-md transition duration-300 inline-flex items-center gap-2 hover-lift">
                     Masuk Dashboard <span class="material-symbols-outlined text-sm">north_east</span>
                 </a>
-                <p class="font-mono text-[9px] text-blue-200 uppercase tracking-wider">APLIKASI KONTROL · PORT 3000</p>
+                <p class="font-mono text-[11px] text-blue-200 uppercase tracking-wider">APLIKASI KONTROL · WEB LARAVEL</p>
             </div>
         </div>
     </section>
@@ -604,20 +604,20 @@
             <div class="text-xs text-slate-600 space-y-1.5">
                 <p class="font-bold text-slate-900 uppercase font-mono text-[11px] mb-2">Identitas pengembang</p>
                 <p class="font-medium text-slate-800">Adindra Hakim Mulyawan (2430511048)</p>
-                <p class="text-slate-500">Teknik Informatika / Computer Engineering</p>
+                <p class="text-slate-500">Teknik Informatika</p>
                 <p class="text-slate-500">Universitas Muhammadiyah Sukabumi</p>
             </div>
 
             <div class="text-xs text-slate-600 space-y-1.5 md:text-right">
                 <p class="font-bold text-slate-900 uppercase font-mono text-[11px] mb-2">Dokumentasi & repositori</p>
-                <a href="https://github.com/adindrax-hub" target="_blank" class="text-blue-600 font-medium hover:underline block">github.com/adindrax-hub/robo-learn</a>
-                <p class="text-slate-400 text-[10px]">Tugas Pemrograman Web & ADPL 2026</p>
+                <a href="https://github.com/adindrax-hub/robo-learn" target="_blank" class="text-blue-600 font-medium hover:underline block">github.com/adindrax-hub/robo-learn</a>
+                <p class="text-slate-400 text-[11px]">Tugas Pemrograman Web & ADPL 2026</p>
             </div>
         </div>
 
-        <div class="max-w-7xl mx-auto px-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center text-[10px] font-mono text-slate-400 gap-2">
+        <div class="max-w-7xl mx-auto px-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center text-[11px] font-mono text-slate-400 gap-2">
             <p>ROBO-LEARN / BELAJAR · RANGKAI · GERAKKAN</p>
-            <p>BUILD [v1.0.4-release] · TERHUBUNG DENGAN ESP32 HARDWARE</p>
+            <p>BUILD [v1.0 · PROTOTIPE] · KOMPATIBEL DENGAN ESP32</p>
         </div>
     </footer>
 

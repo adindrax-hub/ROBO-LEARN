@@ -4,7 +4,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ROBO-LEARN | Ruang Simulasi & Panduan Praktik</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     <style>
@@ -18,51 +17,58 @@
             transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/robolearn-public.css') }}?v={{ is_file(public_path('css/robolearn-public.css')) ? filemtime(public_path('css/robolearn-public.css')) : 0 }}">
 </head>
 <body class="text-slate-800 antialiased h-screen flex flex-col overflow-hidden">
 
     <!-- HEADER UTAMA -->
-    <header class="bg-white border-b border-slate-200 h-20 px-8 flex items-center justify-between shrink-0 shadow-sm z-10">
+    <header class="bg-white border-b border-slate-200 px-4 py-3 md:h-20 md:px-8 md:py-0 flex flex-wrap items-center justify-between gap-y-3 shrink-0 shadow-sm z-10">
         <!-- Kiri: Logo & Navigasi Kembali ke Beranda -->
-        <div class="flex items-center gap-4">
-            <a href="{{ url('/') }}" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-xl flex items-center justify-center text-slate-600 transition" title="Kembali ke Beranda">
+        <div class="flex items-center gap-3 md:gap-4 min-w-0">
+            <a href="{{ url('/') }}" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-xl flex items-center justify-center text-slate-600 transition" title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
                 <span class="material-symbols-outlined text-xl">arrow_back</span>
             </a>
             <div>
-                <h1 class="font-extrabold tracking-wider text-slate-900 text-lg flex items-center gap-2">
+                <h1 class="font-extrabold tracking-wider text-slate-900 text-base md:text-lg flex items-center gap-2">
                     <span class="material-symbols-outlined text-blue-600 text-xl">precision_manufacturing</span> ROBO<span class="text-blue-600">-LEARN</span>
                 </h1>
-                <p class="text-[11px] text-slate-500 font-medium">Media Belajar Praktik Lengan Robotik SMK</p>
+                <p class="hidden sm:block text-[11px] text-slate-500 font-medium">Media Belajar Praktik Lengan Robotik SMK</p>
             </div>
         </div>
         
         <!-- Kanan: Kontrol IP, Dashboard (Admin/Guru), & Status Autentikasi -->
-        <div class="flex items-center gap-3">
+        <div class="contents md:flex md:items-center md:gap-3">
             <!-- Box IP & Sambungkan WebSocket -->
-            <div class="flex items-center gap-2 bg-slate-50 p-1.5 rounded-xl border border-slate-200">
-                <div class="flex items-center gap-2 px-2">
+            <div class="order-3 w-full md:order-none md:w-auto flex items-center gap-2 bg-slate-50 p-1.5 rounded-xl border border-slate-200">
+                <div class="flex items-center gap-2 px-2 shrink-0">
                     <span id="conn-dot" class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
                     <span id="conn-text" class="text-xs font-semibold text-slate-600">Terputus</span>
                 </div>
-                <input type="text" id="ip-address" value="192.168.1.100" class="text-xs font-mono border border-slate-200 rounded-lg px-3 py-2 w-28 outline-none focus:border-blue-500 text-center">
-                <button onclick="toggleConnection()" id="btn-connect" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition shadow-md shadow-blue-600/20">
+                <input type="text" id="ip-address" value="192.168.1.100" class="text-xs font-mono border border-slate-200 rounded-lg px-2 md:px-3 py-2 min-w-0 flex-1 md:flex-none md:w-28 outline-none focus:border-blue-500 text-center" inputmode="decimal" autocomplete="off" aria-label="Alamat IP ESP32">
+                <button onclick="toggleConnection()" id="btn-connect" class="shrink-0 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition shadow-md shadow-blue-600/20">
                     <span class="material-symbols-outlined text-sm">link</span> Sambungkan
                 </button>
             </div>
 
+            <div class="order-2 md:order-none flex items-center gap-2 md:gap-3">
             @auth
+                <!-- Tombol Materi Praktikum -->
+                <a href="{{ route('materi.index') }}" aria-label="Materi praktikum" title="Materi praktikum" class="bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold px-3.5 py-2.5 rounded-xl border border-blue-200 flex items-center gap-1.5 transition">
+                    <span class="material-symbols-outlined text-sm">folder_open</span> <span class="hidden sm:inline">Materi</span>
+                </a>
+
                 <!-- Tombol Kembali ke Dashboard (Khusus Admin/Guru) -->
                 @if(in_array(Auth::user()->role ?? '', ['admin', 'guru']))
-                    <a href="{{ route('dashboard') }}" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold px-3.5 py-2.5 rounded-xl border border-indigo-200 flex items-center gap-1.5 transition">
-                        <span class="material-symbols-outlined text-sm">dashboard</span> Dashboard
+                    <a href="{{ route('dashboard') }}" aria-label="Dashboard" title="Dashboard" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold px-3.5 py-2.5 rounded-xl border border-indigo-200 flex items-center gap-1.5 transition">
+                        <span class="material-symbols-outlined text-sm">dashboard</span> <span class="hidden sm:inline">Dashboard</span>
                     </a>
                 @endif
 
                 <!-- Tombol Logout -->
                 <form method="POST" action="{{ route('logout') }}" class="inline">
                     @csrf
-                    <button type="submit" class="bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 text-xs font-bold px-3.5 py-2.5 rounded-xl border border-slate-200 flex items-center gap-1.5 transition" title="Keluar Akun">
-                        <span class="material-symbols-outlined text-sm">logout</span> Keluar
+                    <button type="submit" class="bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 text-xs font-bold px-3.5 py-2.5 rounded-xl border border-slate-200 flex items-center gap-1.5 transition" title="Keluar Akun" aria-label="Keluar akun">
+                        <span class="material-symbols-outlined text-sm">logout</span> <span class="hidden sm:inline">Keluar</span>
                     </button>
                 </form>
             @else
@@ -71,26 +77,27 @@
                     <span class="material-symbols-outlined text-sm">login</span> Masuk / Login
                 </a>
             @endauth
+            </div>
         </div>
     </header>
 
     <!-- NAVIGATION TABS -->
-    <div class="px-8 py-4 shrink-0">
+    <div class="px-4 py-3 md:px-8 md:py-4 shrink-0">
         <div class="flex items-center bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm max-w-4xl mx-auto">
-            <button onclick="switchTab('manual')" id="tab-btn-manual" class="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-bold transition-all bg-blue-50 text-blue-700">
+            <button onclick="switchTab('manual')" id="tab-btn-manual" class="flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-xs font-bold text-center leading-tight transition-all bg-blue-50 text-blue-700">
                 <span class="material-symbols-outlined text-base">gamepad</span> Gerakkan Robot (Manual)
             </button>
-            <button onclick="switchTab('coding')" id="tab-btn-coding" class="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800 hover:bg-slate-50">
+            <button onclick="switchTab('coding')" id="tab-btn-coding" class="flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-xs font-bold text-center leading-tight transition-all text-slate-500 hover:text-slate-800 hover:bg-slate-50">
                 <span class="material-symbols-outlined text-base">extension</span> Belajar Coding (Blockly)
             </button>
-            <button onclick="switchTab('panduan')" id="tab-btn-panduan" class="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800 hover:bg-slate-50">
+            <button onclick="switchTab('panduan')" id="tab-btn-panduan" class="flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-xs font-bold text-center leading-tight transition-all text-slate-500 hover:text-slate-800 hover:bg-slate-50">
                 <span class="material-symbols-outlined text-base">menu_book</span> Panduan Praktik
             </button>
         </div>
     </div>
 
     <!-- MAIN CONTENT -->
-    <main class="flex-1 overflow-y-auto px-8 pb-12">
+    <main class="flex-1 overflow-y-auto px-4 md:px-8 pb-12">
         <div class="max-w-7xl mx-auto">
 
             <!-- TAB 1: GERAKKAN ROBOT (MANUAL) -->
@@ -103,7 +110,7 @@
                             <span class="flex items-center gap-2">
                                 <span class="material-symbols-outlined text-blue-600">visibility</span> Gambar Gerakan Lengan Robot
                             </span>
-                            <span class="text-[10px] text-slate-400 font-mono">KINEMATIKA REAL-TIME</span>
+                            <span class="text-[11px] text-slate-400 font-mono">KINEMATIKA REAL-TIME</span>
                         </div>
                         
                         <div class="bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9IiNlMmU4ZjAiLz48L3N2Zz4=')] h-[340px] flex items-center justify-center relative overflow-hidden">
@@ -155,7 +162,7 @@
                                 <span class="material-symbols-outlined text-base">delete</span> Hapus Semua
                             </button>
                         </div>
-                        <div class="flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-medium text-slate-600">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 text-xs font-medium text-slate-600">
                             <label class="flex items-center gap-2 cursor-pointer">
                                 <input type="checkbox" id="loop-check" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
                                 Ulangi terus-menerus (Loop)
@@ -208,7 +215,7 @@
                             <div>
                                 <div class="flex justify-between items-center mb-2">
                                     <span class="text-xs font-bold text-slate-700">Servo 0: Putar Kiri–Kanan (Base)</span>
-                                    <span id="val-s0" class="text-[10px] font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">90°</span>
+                                    <span id="val-s0" class="text-[11px] font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">90°</span>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <button onclick="adjustServo(0, -5)" class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 font-bold">-</button>
@@ -220,7 +227,7 @@
                             <div>
                                 <div class="flex justify-between items-center mb-2">
                                     <span class="text-xs font-bold text-slate-700">Servo 1: Lengan Bahu (Shoulder)</span>
-                                    <span id="val-s1" class="text-[10px] font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">90°</span>
+                                    <span id="val-s1" class="text-[11px] font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">90°</span>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <button onclick="adjustServo(1, -5)" class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 font-bold">-</button>
@@ -232,7 +239,7 @@
                             <div>
                                 <div class="flex justify-between items-center mb-2">
                                     <span class="text-xs font-bold text-slate-700">Servo 2: Lengan Siku (Elbow)</span>
-                                    <span id="val-s2" class="text-[10px] font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">90°</span>
+                                    <span id="val-s2" class="text-[11px] font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">90°</span>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <button onclick="adjustServo(2, -5)" class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 font-bold">-</button>
@@ -244,7 +251,7 @@
                             <div>
                                 <div class="flex justify-between items-center mb-2">
                                     <span class="text-xs font-bold text-slate-700">Servo 3: Capit Penjepit (Gripper)</span>
-                                    <span id="val-s3" class="text-[10px] font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">48°</span>
+                                    <span id="val-s3" class="text-[11px] font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">48°</span>
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <button onclick="adjustServo(3, -5)" class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 font-bold">-</button>
@@ -260,7 +267,7 @@
             <!-- TAB 2: BELAJAR CODING (BLOCKLY) -->
             <div id="tab-coding" class="hidden h-[70vh] bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex">
                 <div class="w-64 bg-slate-100 border-r border-slate-200 flex flex-col py-2">
-                    <div class="px-4 py-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Kategori Blok</div>
+                    <div class="px-4 py-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Kategori Blok</div>
                     <button class="flex items-center gap-3 px-4 py-2.5 bg-slate-200/70 border-l-4 border-slate-500 text-slate-700 text-xs font-bold text-left">
                         <div class="w-3 h-3 rounded-full bg-slate-400"></div> Setup & Loop
                     </button>
@@ -305,6 +312,13 @@
         let savedSteps = [];
         let isConnected = false;
 
+        // ===== KONEKSI WEBSOCKET KE ESP32 =====
+        const WS_PATH = '/ws';            // harus sama dengan firmware (AsyncWebSocket "/ws")
+        const WS_SEND_INTERVAL_MS = 50;   // batasi kirim agar slider tidak membanjiri ESP32
+        let socket = null;
+        let sendTimer = null;
+        let applyingRemote = false;
+
         window.addEventListener('DOMContentLoaded', () => {
             renderKinematicVisual();
             
@@ -316,17 +330,21 @@
             }
         });
 
+        const TAB_BASE = "flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-xs font-bold text-center leading-tight transition-all";
+        const TAB_ACTIVE = TAB_BASE + " bg-blue-50 text-blue-700";
+        const TAB_IDLE = TAB_BASE + " text-slate-500 hover:text-slate-800 hover:bg-slate-50";
+
         function switchTab(tabId) {
             document.getElementById('tab-manual').classList.add('hidden');
             document.getElementById('tab-coding').classList.add('hidden');
             document.getElementById('tab-panduan').classList.add('hidden');
 
             ['manual', 'coding', 'panduan'].forEach(id => {
-                document.getElementById('tab-btn-' + id).className = "flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800 hover:bg-slate-50";
+                document.getElementById('tab-btn-' + id).className = TAB_IDLE;
             });
 
             document.getElementById('tab-' + tabId).classList.remove('hidden');
-            document.getElementById('tab-btn-' + tabId).className = "flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-bold transition-all bg-blue-50 text-blue-700";
+            document.getElementById('tab-btn-' + tabId).className = TAB_ACTIVE;
         }
 
         function updateServo(index, val) {
@@ -335,6 +353,7 @@
             document.getElementById(`val-s${index}`).innerText = val + '°';
             document.getElementById(`slider-s${index}`).value = val;
             renderKinematicVisual();
+            queueSend();
         }
 
         function adjustServo(index, delta) {
@@ -386,7 +405,7 @@
                 
                 savedSteps.forEach((step, idx) => {
                     const badge = document.createElement('span');
-                    badge.className = "bg-blue-100 text-blue-700 font-mono text-[10px] px-2.5 py-1 rounded-lg border border-blue-200 font-bold";
+                    badge.className = "bg-blue-100 text-blue-700 font-mono text-[11px] px-2.5 py-1 rounded-lg border border-blue-200 font-bold";
                     badge.innerText = `#${idx + 1}: [${step.join('°, ')}°]`;
                     list.appendChild(badge);
                 });
@@ -411,28 +430,83 @@
                     setPreset(step[0], step[1], step[2], step[3]);
                     await new Promise(r => setTimeout(r, delay));
                 }
-            } while (isLoop && savedSteps.length > 0);
+            } while (document.getElementById('loop-check').checked && savedSteps.length > 0);
+        }
+
+        function isValidHost(host) {
+            return /^[a-zA-Z0-9.-]{1,253}(:\d{1,5})?$/.test(host);
+        }
+
+        function setConnectionUi(status, label) {
+            const ui = {
+                connected:    { dot: 'bg-emerald-500', text: 'text-emerald-600', btn: 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/20', html: 'link_off|Putuskan' },
+                connecting:   { dot: 'bg-amber-500',   text: 'text-amber-600',   btn: 'bg-slate-500 hover:bg-slate-600 shadow-slate-500/20',     html: 'close|Batal' },
+                disconnected: { dot: 'bg-red-500',     text: 'text-slate-600',   btn: 'bg-blue-600 hover:bg-blue-700 shadow-blue-600/20',        html: 'link|Sambungkan' },
+            }[status];
+            const [icon, caption] = ui.html.split('|');
+            document.getElementById('conn-dot').className = `w-2.5 h-2.5 rounded-full ${ui.dot} animate-pulse`;
+            const text = document.getElementById('conn-text');
+            text.className = `text-xs font-semibold ${ui.text}`;
+            text.innerText = label;
+            const btn = document.getElementById('btn-connect');
+            btn.className = `${ui.btn} text-white text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition shadow-md`;
+            btn.innerHTML = `<span class="material-symbols-outlined text-sm">${icon}</span> ${caption}`;
+        }
+
+        // Kirim posisi servo ke ESP32 (digabung per 50 ms)
+        function queueSend() {
+            if (applyingRemote || !socket || socket.readyState !== WebSocket.OPEN || sendTimer) return;
+            sendTimer = setTimeout(() => {
+                sendTimer = null;
+                if (socket && socket.readyState === WebSocket.OPEN) {
+                    socket.send(JSON.stringify({ cmd: 'servo', s: servoState }));
+                }
+            }, WS_SEND_INTERVAL_MS);
+        }
+
+        function handleRobotMessage(raw) {
+            let msg;
+            try { msg = JSON.parse(raw); } catch (e) { console.warn('Pesan ESP32 bukan JSON:', raw); return; }
+
+            // Saat tersambung, ikuti posisi servo robot agar robot tidak melompat
+            if (msg.type === 'hello' && Array.isArray(msg.s) && msg.s.length === 4) {
+                applyingRemote = true;
+                try {
+                    const a = msg.s.map(v => Math.min(180, Math.max(0, parseInt(v, 10) || 0)));
+                    setPreset(a[0], a[1], a[2], a[3]);
+                } finally { applyingRemote = false; }
+            }
+            if (typeof msg.rssi === 'number') {
+                document.getElementById('conn-text').innerText = `Terhubung · ${msg.rssi} dBm`;
+            }
         }
 
         function toggleConnection() {
-            isConnected = !isConnected;
-            const dot = document.getElementById('conn-dot');
-            const text = document.getElementById('conn-text');
-            const btn = document.getElementById('btn-connect');
+            if (socket) { socket.close(1000, 'user'); return; }
 
-            if (isConnected) {
-                dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse";
-                text.innerText = "Terhubung";
-                text.className = "text-xs font-semibold text-emerald-600";
-                btn.className = "bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition shadow-md shadow-emerald-600/20";
-                btn.innerHTML = `<span class="material-symbols-outlined text-sm">link_off</span> Putuskan`;
-            } else {
-                dot.className = "w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse";
-                text.innerText = "Terputus";
-                text.className = "text-xs font-semibold text-slate-600";
-                btn.className = "bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition shadow-md shadow-blue-600/20";
-                btn.innerHTML = `<span class="material-symbols-outlined text-sm">link</span> Sambungkan`;
+            const host = document.getElementById('ip-address').value.trim();
+            if (!isValidHost(host)) { setConnectionUi('disconnected', 'IP tidak valid'); return; }
+            if (location.protocol === 'https:') {
+                setConnectionUi('disconnected', 'Buka lewat http://');   // browser memblokir ws:// dari halaman https
+                return;
             }
+
+            setConnectionUi('connecting', 'Menghubungkan...');
+            let ws, opened = false;
+            try { ws = new WebSocket(`ws://${host}${WS_PATH}`); }
+            catch (e) { console.error(e); setConnectionUi('disconnected', 'Gagal terhubung'); return; }
+            socket = ws;
+
+            const timeout = setTimeout(() => { if (ws.readyState === WebSocket.CONNECTING) ws.close(); }, 5000);
+            ws.onopen = () => { opened = true; clearTimeout(timeout); isConnected = true; setConnectionUi('connected', 'Terhubung'); };
+            ws.onmessage = (ev) => handleRobotMessage(ev.data);
+            ws.onerror = () => console.error('WebSocket error ke', host);
+            ws.onclose = () => {
+                clearTimeout(timeout); clearTimeout(sendTimer); sendTimer = null;
+                if (socket === ws) socket = null;
+                isConnected = false;
+                setConnectionUi('disconnected', opened ? 'Terputus' : 'Gagal terhubung');
+            };
         }
     </script>
 </body>

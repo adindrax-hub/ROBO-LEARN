@@ -4,7 +4,10 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "css:public": "tailwindcss -c tailwind.public.config.cjs -i resources/css/tailwind-static.css -o public/css/robolearn-public.css --minify",
+        "css:app": "tailwindcss -c tailwind.forms.config.cjs -i resources/css/tailwind-static.css -o public/css/robolearn-app.css --minify",
+        "css:build": "npm run css:public && npm run css:app"
     },
     "devDependencies": {
         "@tailwindcss/forms": "^0.5.2",

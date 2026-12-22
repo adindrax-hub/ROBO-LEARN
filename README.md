@@ -1,78 +1,171 @@
-# ROBO-LEARN: Media Praktik Lengan Robotik 4-Axis berbasis ESP32
+# 🤖 ROBO-LEARN: Sistem Trainer Lengan Robot 4-Axis Berbasis IoT
 
-**ROBO-LEARN** adalah platform web IoT edukatif yang dirancang khusus untuk siswa SMK Teknik Komputer dan Jaringan (TKJ). Aplikasi ini memfasilitasi pembelajaran praktis robotika dan Internet of Things (IoT) secara interaktif, real-time, dan tanpa hambatan sintaks melalui antarmuka visual berbasis *Blockly* serta kontrol manual langsung ke mikrokontroler ESP32.
-
----
-
-## Fitur Utama
-
-1. **Autentikasi Aman Berbasis *Username***: Sistem masuk (*login*) khusus instruktur dan siswa yang terlindungi menggunakan *Laravel Breeze* dengan kredensial berbasis *username*.
-2. **Dashboard Kontrol Servo Manual (Real-time)**: Panel interaktif untuk mengontrol 4 motor servo (Base, Shoulder, Elbow, Gripper) menggunakan *slider* presisi tinggi, tombol posisi cepat (*preset*), dan visualisasi kanvas 2D kinematika lengan robot secara langsung.
-3. **Perekam Gerakan (Latihan Makro)**: Fitur untuk merekam serangkaian gerakan servo secara berurutan dan memutarnya kembali secara otomatis.
-4. **Visual Editor (Blockly)**: Lingkungan pemrograman visual balok untuk menyusun logika program mikrokontroler ESP32 secara intuitif.
-5. **ESP32 Telemetry Monitor**: Pemantauan langsung kondisi perangkat keras meliputi *CPU load*, penggunaan RAM, latensi jaringan, dan status tegangan baterai.
-6. **Communication Bus Terminal**: Terminal log bawaan untuk memantau trafik komunikasi paket data antara server Laravel dan board ESP32 secara transparan.
+**ROBO-LEARN** adalah platform kendali jarak jauh, simulasi kinematika, dan manajemen materi pembelajaran berbasis web (*IoT Web-Based Trainer*) untuk sistem lengan robot 4-Axis yang ditenagai oleh mikrokontroler **ESP32**. Proyek ini dirancang untuk memfasilitasi praktikum robotika dan otomasi industri secara *real-time* maupun interaktif bagi mahasiswa dan praktisi laboratorium.
 
 ---
 
-## Spesifikasi Teknis & Stack Teknologi
+## 👨‍💻 Informasi Pengembang
 
-- **Backend Framework**: Laravel 11 (PHP 8.2+)
-- **Frontend / Styling**: Tailwind CSS (melalui CDN & Vite), Google Material Symbols, Inter Font
-- **Database**: MySQL (`robolearn_db`)
-- **Hardware Integrasi**: ESP32 NodeMCU, Servo SG90 (4-axis), Komunikasi WebSocket / HTTP Protocol
-
----
-
-## Panduan Instalasi & Menjalankan Proyek (Local Development)
-
-Ikuti langkah-langkah di bawah ini untuk menjalankan proyek di komputer Anda (menggunakan environment Laragon / VS Code):
-
-1. **Kloning atau Buka Folder Proyek**
-   Pastikan Anda berada di direktori proyek `ROBOLEARN_TMP` melalui terminal VS Code.
-
-2. **Konfigurasi Environment Database**
-   Pastikan server MySQL di Laragon Anda aktif, lalu buat database baru bernama `robolearn_db`. Sesuaikan file `.env` Anda:
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=robolearn_db
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
-
-3. **Instalasi Dependensi PHP & Node.js**
-   Jalankan perintah berikut di terminal:
-   ```bash
-   composer install
-   npm install
-   npm run build
-   ```
-
-4. **Jalankan Migrasi Database**
-   ```bash
-   php artisan migrate
-   ```
-
-5. **Buat Akun Administrator Pertama**
-   Masuk ke terminal interaktif Laravel Tinker:
-   ```bash
-   php artisan tinker
-   ```
-   Lalu daftarkan akun admin Anda:
-   ```php
-   App\Models\User::create(['name' => 'Admin Guru', 'username' => 'admin', 'password' => Hash::make('robolearn2026')]);
-   ```
-   Ketik `exit` untuk keluar.
-
-6. **Jalankan Server Lokal**
-   ```bash
-   php artisan serve
-   ```
-   Buka peramban web (*browser*) dan akses: **`http://127.0.0.1:8000`**
+* **Nama:** Adindra Hakim Mulyawan
+* **NIM:** 2430511048
+* **Program Studi:** Teknik Informatika
+* **Institusi:** Universitas Muhammadiyah Sukabumi (UMMI)
 
 ---
 
-## Lisensi
-Proyek ini dikembangkan untuk keperluan pembelajaran vokasi SMK dan bersifat open-source di bawah lisensi MIT.
+## ✨ Fitur Utama Sistem
+
+### 1. Ekosistem & Antarmuka Pengguna (Landing Page)
+* **Visualisasi IoT Modern:** Desain antarmuka responsif berbasis **Tailwind CSS** dengan animasi grid sinyal IoT bertema robotika.
+* **Akses Materi Praktikum:** Mahasiswa dapat melihat dan mengunduh modul ajar, skematik rangkaian, serta *source code* firmware yang diunggah oleh administrator.
+
+### 2. Dashboard Administrator Terpusat (*Single-View Tab Switching*)
+* **Manajemen Unit Perangkat Robot (CRUD IoT):**
+  * Pendaftaran unit lengan robot baru beserta identifikasi *Serial Number (MAC Address)*.
+  * Pemantauan status koneksi perangkat (*Connected / Disconnected / Maintenance*) serta kapasitas daya (Watt).
+  * Kendali servo langsung dari halaman **Simulasi** ke ESP32 lewat **WebSocket** (firmware contoh di folder `firmware/`).
+* **Sistem Manajemen Dokumen Multi-File (CRUD):**
+  * Mendukung pengunggahan berbagai format berkas (*PDF, Word, Excel, PowerPoint, Gambar PNG/JPG, Arsip ZIP/RAR, CSV, dan TXT*) hingga ukuran 10 MB.
+  * Validasi keamanan *MIME-Type* dan sanitasi nama berkas otomatis untuk mencegah celah keamanan *Path Traversal* maupun eksekusi skrip berbahaya.
+  * Deteksi ukuran berkas otomatis (Byte ke KB/MB) dan rendering ikon dinamis berdasarkan ekstensi file menggunakan *Google Material Symbols*.
+
+---
+
+## 🛠️ Arsitektur & Teknologi
+
+* **Backend Framework:** Laravel 13 (PHP 8.3+)
+* **Frontend & Interaktivitas:** Blade Template, Tailwind CSS, Alpine.js (Tab Switching & State Management)
+* **Database:** MySQL / SQLite
+* **Hardware & Mikrokontroler:** ESP32, Motor Servo 4-Axis, Protokol WebSocket / HTTP
+* **Ikon & Tipografi:** Google Fonts (*Inter*) & *Material Symbols Outlined*
+
+---
+
+## 📂 Struktur Direktori Penting
+
+```text
+ROBO-LEARN/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── RobotController.php      # Mengelola dashboard utama & CRUD unit robot
+│   │   │   └── DokumenController.php    # Mengelola upload, download, & hapus multi-file
+│   │   └── Middleware/
+│   │       └── EnsureUserIsStaff.php    # Proteksi hak akses khusus Admin/Staf Lab
+│   └── Models/
+│       ├── Robot.php                    # Model entitas perangkat lengan robot
+│       └── Dokumen.php                  # Model entitas dokumen & accessor format ukuran/ikon
+├── database/
+│   └── migrations/                      # Skema tabel users, robots, dan dokumens
+├── resources/
+│   └── views/
+│       ├── welcome.blade.php            # Halaman Landing Page ROBO-LEARN
+│       └── admin/
+│           └── dashboard.blade.php      # Dashboard Admin terpadu (Tab Robot & Dokumen)
+└── routes/
+    └── web.php                          # Definisi rute publik, autentikasi, & admin
+```
+
+---
+
+## 🚀 Panduan Instalasi & Konfigurasi Lokal
+
+Ikuti langkah-langkah berikut untuk menjalankan proyek ROBO-LEARN di lingkungan pengembangan lokal:
+
+### 1. Clone Repositori & Instal Dependensi
+```bash
+git clone https://github.com/adindrax-hub/robo-learn.git
+cd ROBO-LEARN
+
+# Instal dependensi PHP (Laravel)
+composer install
+
+# Instal dependensi frontend (jika diperlukan)
+npm install && npm run build
+```
+
+### 2. Konfigurasi Environment
+Salin file `.env.example` menjadi `.env` dan sesuaikan pengaturan database Anda:
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+Buka file `.env` dan atur koneksi database:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=robolearn_db
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 3. Migrasi Database & Storage Link
+Jalankan migrasi untuk membuat seluruh tabel (`users`, `robots`, `dokumens`) dan hubungkan *symbolic link* penyimpanan publik agar fitur unggah/unduh dokumen berfungsi:
+```bash
+php artisan migrate
+php artisan storage:link
+```
+
+### 4. Jalankan Server Pengembangan
+```bash
+php artisan serve
+```
+Akses aplikasi melalui browser di alamat: `http://127.0.0.1:8000`
+
+---
+
+## 🎨 Gaya (Tailwind)
+
+CSS dikompilasi statis ke `public/css/`. Setelah mengubah kelas Tailwind di file Blade, jalankan:
+
+```bash
+npm run css:build
+```
+
+lalu commit `public/css/*.css`.
+
+## 👥 Akun & Pengguna
+
+Registrasi publik **ditutup**. Akun dibuat oleh Admin:
+
+1. Buat admin pertama: isi `SEED_ADMIN_PASSWORD` di `.env` (atau kosongkan agar acak), lalu `php artisan db:seed`.
+2. Login sebagai admin, buka **Kelola Pengguna** untuk menambah akun satu per satu atau **impor CSV** (kolom: nama, username).
+3. Password acak hanya ditampilkan sekali setelah akun dibuat/direset; salin atau cetak saat itu juga.
+
+Peran: **admin** (semua fitur, termasuk kelola pengguna), **guru** (robot & dokumen), **siswa** (simulasi & unduh materi di `/materi`).
+
+## 🔌 Firmware ESP32 & Kendali WebSocket
+
+1. Buka `firmware/robo_learn_esp32/robo_learn_esp32.ino` di Arduino IDE.
+2. Pasang library: **ESP32Servo**, **ArduinoJson (v7)**, **ESPAsyncWebServer** + **AsyncTCP** (fork ESP32Async).
+3. Isi `WIFI_SSID` dan `WIFI_PASS`, pilih board ESP32, lalu unggah. Catat IP yang tampil di Serial Monitor.
+4. Buka `http://127.0.0.1:8000/simulasi`, isi IP ESP32, tekan **Sambungkan**, lalu geser slider.
+
+Pin servo bawaan: Base 13, Shoulder 14, Elbow 26, Gripper 27. Beri daya servo dari sumber 5V terpisah dengan GND bersama.
+Halaman harus dibuka lewat `http://` (bukan `https://`) karena browser memblokir `ws://` dari halaman aman.
+
+Protokol JSON: browser → ESP32 `{"cmd":"servo","s":[b,s,e,g]}`; ESP32 → browser `{"type":"hello|telemetry","s":[...],"rssi":-55,"heap":..,"uptime":..}`.
+
+## ✅ Status Fitur
+
+| Fitur | Status |
+|-------|--------|
+| CRUD robot & dokumen, hak akses Admin/Guru | Selesai |
+| Kelola pengguna (admin), impor CSV, halaman materi siswa | Selesai (perlu diuji) |
+| Simulasi 4-axis, rekam & putar makro | Selesai |
+| Kendali WebSocket ke ESP32 | Diimplementasi, perlu diuji pada perangkat keras |
+| Pratinjau pemrograman blok (tab Belajar Coding) | Antarmuka statis, belum ada eksekusi blok |
+| Kompiler otomatis blok → kode | Belum ada |
+
+## 🧪 Pengujian
+```bash
+php artisan test
+```
+
+## 🔒 Catatan Keamanan Repositori
+Pastikan file berikut **tidak pernah** di-commit ke repositori publik (sudah terkonfigurasi di `.gitignore`):
+* `.env` (berisi kunci aplikasi dan kredensial database)
+* `/vendor` dan `/node_modules`
+* `/public/storage`
