@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ROBO-LEARN | Eksplorasi IoT & Robotika Tanpa Hambatan Sintaks</title>
+    @include('partials.head-icons')
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     
@@ -199,7 +200,7 @@
                 </div>
                 <div>
                     <h3 class="font-bold text-xs text-slate-900">Susun logika</h3>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Pratinjau pemrograman visual berbasis blok</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Pemrograman visual berbasis blok</p>
                 </div>
             </div>
             <div class="flex items-center gap-3 group">
@@ -284,7 +285,7 @@
     <!-- SECTION CARA BELAJAR / BLOCKLY WORKSPACE -->
     <section id="cara-belajar" class="max-w-7xl mx-auto px-8 py-16 relative z-10 border-t border-blue-400/30 border-dashed">
         <div class="inline-flex items-center gap-2 text-blue-600 font-mono text-[11px] font-bold tracking-wider uppercase mb-3">
-            <span>■ KENALAN DENGAN BLOCKLY</span>
+            <span>■ KENALAN DENGAN PEMROGRAMAN BLOK</span>
         </div>
 
         <div class="flex justify-between items-end mb-8">
@@ -293,61 +294,45 @@
                 <p class="text-xs text-slate-500 mt-2 max-w-xl">Perintah yang bisa dilihat, dipindahkan, dan dirangkai. Mulai dari satu gerakan sederhana, lalu jelajahi pola yang lebih kompleks.</p>
             </div>
             <span class="hidden md:flex items-center gap-1.5 bg-slate-100 border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase">
-                <span class="material-symbols-outlined text-sm">center_focus_weak</span> PRATINJAU EDUKATIF
+                <span class="material-symbols-outlined text-sm">touch_app</span> COBA LANGSUNG
             </span>
         </div>
 
-        <!-- Card Workspace Blockly -->
-        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm mb-8">
-            <div class="bg-slate-50 px-6 py-3.5 border-b border-slate-200 flex justify-between items-center text-xs">
+        <!-- Card Workspace Blok (demo interaktif) -->
+        <div id="coding-demo" class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm mb-8">
+            <div class="bg-slate-50 px-6 py-3.5 border-b border-slate-200 flex flex-wrap gap-2 justify-between items-center text-xs">
                 <div class="flex items-center gap-2 font-bold text-slate-800">
-                    <span class="material-symbols-outlined text-blue-600 text-base">widgets</span> Belajar Coding <span class="text-slate-400 font-normal">/ Contoh: urutan gerak dasar</span>
+                    <span class="material-symbols-outlined text-blue-600 text-base" aria-hidden="true">widgets</span> Belajar Coding <span class="text-slate-400 font-normal">/ Contoh: <span id="demo-title">urutan gerak dasar</span></span>
                 </div>
-                <span class="text-slate-400 font-mono text-[11px] uppercase font-semibold">CONTOH BLOK • TIDAK DIEKSEKUSI</span>
+                <span class="text-slate-400 font-mono text-[11px] uppercase font-semibold">DEMO INTERAKTIF • KLIK BLOK</span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12">
-                <div class="lg:col-span-3 bg-slate-50/50 p-6 border-r border-slate-200 space-y-4 text-xs font-semibold">
+                <div class="lg:col-span-3 bg-slate-50/50 p-6 border-b lg:border-b-0 lg:border-r border-slate-200 space-y-4 text-xs font-semibold">
                     <p class="font-mono text-[11px] font-bold text-slate-400 uppercase tracking-wider">KATEGORI BLOK</p>
-                    <div class="bg-blue-100/80 text-blue-700 px-3.5 py-2.5 rounded-xl cursor-pointer">■ Gerakan</div>
-                    <div class="text-slate-600 px-3.5 py-2 hover:bg-slate-100 rounded-xl cursor-pointer">■ Logika</div>
-                    <div class="text-slate-600 px-3.5 py-2 hover:bg-slate-100 rounded-xl cursor-pointer">■ Pengulangan</div>
-                    <div class="pt-8 text-[11px] text-slate-400 font-normal leading-relaxed">
-                        <span class="material-symbols-outlined text-sm block mb-1">near_me</span>
-                        Pilih kategori, lalu seret blok ke area kerja.
+                    <div id="demo-cats" role="tablist" aria-label="Kategori blok" class="flex flex-row lg:flex-col gap-2 overflow-x-auto"></div>
+                    <div class="pt-4 lg:pt-8 text-[11px] text-slate-500 font-normal leading-relaxed">
+                        <span class="material-symbols-outlined text-sm block mb-1" aria-hidden="true">near_me</span>
+                        Pilih kategori, lalu klik sebuah blok untuk melihat artinya.
                     </div>
+                    <a href="{{ route('simulasi') }}#coding" class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2.5 text-xs font-bold text-white transition hover:bg-blue-700">
+                        Coba sendiri di Simulasi <span class="material-symbols-outlined text-sm" aria-hidden="true">north_east</span>
+                    </a>
                 </div>
 
-                <div class="lg:col-span-5 p-8 bg-slate-50/20 border-r border-slate-200 flex flex-col items-center justify-center space-y-2">
-                    <span class="font-mono text-[11px] text-slate-400 uppercase tracking-wider mb-2">AREA KERJA / CONTOH URUTAN</span>
-                    <div class="bg-purple-600 text-white font-mono text-xs px-5 py-2.5 rounded-xl shadow-sm w-full max-w-xs">ketika program dimulai</div>
-                    <div class="bg-blue-600 text-white font-mono text-xs px-5 py-2.5 rounded-xl shadow-sm w-full max-w-xs">gerakkan base ke 90°</div>
-                    <div class="bg-blue-600 text-white font-mono text-xs px-5 py-2.5 rounded-xl shadow-sm w-full max-w-xs">gerakkan shoulder ke 45°</div>
-                    <div class="bg-[#B45309] text-white font-mono text-xs px-5 py-2.5 rounded-xl shadow-sm w-full max-w-xs">tunggu 1 detik</div>
-                    <div class="bg-blue-600 text-white font-mono text-xs px-5 py-2.5 rounded-xl shadow-sm w-full max-w-xs">gerakkan base ke 0°</div>
+                <div class="lg:col-span-5 p-8 bg-slate-50/20 border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col items-center justify-center">
+                    <span class="font-mono text-[11px] text-slate-400 uppercase tracking-wider mb-3">AREA KERJA / CONTOH URUTAN</span>
+                    <div id="demo-blocks" class="w-full max-w-xs space-y-2"></div>
                 </div>
 
                 <div class="lg:col-span-4 p-8 bg-[#EEF2FF]/40 space-y-6">
                     <h3 class="font-bold text-base text-slate-900">Apa arti blok ini?</h3>
-                    <div class="space-y-4 text-xs">
-                        <div>
-                            <span class="font-mono text-blue-600 font-bold">01 · Tentukan posisi</span>
-                            <p class="text-slate-500 mt-0.5">Base menuju 90°, lalu shoulder menuju 45°.</p>
-                        </div>
-                        <div>
-                            <span class="font-mono text-blue-600 font-bold">02 · Beri jeda</span>
-                            <p class="text-slate-500 mt-0.5">Tambahkan waktu tunggu di antara gerakan.</p>
-                        </div>
-                        <div>
-                            <span class="font-mono text-blue-600 font-bold">03 · Ubah arah</span>
-                            <p class="text-slate-500 mt-0.5">Arahkan base kembali ke posisi 0°.</p>
-                        </div>
-                    </div>
+                    <div id="demo-notes" class="space-y-3 text-xs" aria-live="polite"></div>
                 </div>
             </div>
-            
-            <div class="bg-slate-50 px-6 py-2.5 border-t border-slate-200 text-[11px] text-slate-400 flex items-center gap-1.5 font-medium">
-                <span class="material-symbols-outlined text-xs">info</span> Ilustrasi alur belajar, bukan koneksi atau eksekusi robot secara langsung.
+
+            <div class="bg-slate-50 px-6 py-2.5 border-t border-slate-200 text-[11px] text-slate-500 flex items-center gap-1.5 font-medium">
+                <span class="material-symbols-outlined text-xs" aria-hidden="true">info</span> Demo singkat. Di Ruang Simulasi, blok benar-benar dijalankan pada lengan robot dan menghasilkan kode Arduino.
             </div>
         </div>
 
@@ -361,7 +346,7 @@
                     <div>
                         <span class="font-mono text-[11px] font-bold text-blue-600 uppercase">MULAI DARI LOGIKA</span>
                         <h4 class="font-bold text-sm text-slate-900 group-hover:text-blue-600 transition">Belajar Coding</h4>
-                        <p class="text-xs text-slate-500 mt-0.5">Kenali struktur program ESP32 lewat pratinjau blok perintah.</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Susun blok perintah, jalankan di simulator, lalu lihat kode Arduino yang dihasilkan.</p>
                     </div>
                 </div>
                 <span class="material-symbols-outlined text-blue-600">north_east</span>
@@ -621,5 +606,75 @@
         </div>
     </footer>
 
+
+    <script>
+        // Demo interaktif kartu "Belajar Coding" (data contoh; editor lengkap ada di Ruang Simulasi)
+        (function () {
+            const KIND = { hat: 'bg-purple-600', move: 'bg-blue-600', wait: 'bg-[#B45309]', cond: 'bg-pink-600', loop: 'bg-emerald-600' };
+            const DEMOS = {
+                gerakan: { title: 'urutan gerak dasar', label: 'Gerakan',
+                    blocks: [['hat', 'ketika program dimulai', 0], ['move', 'gerakkan base ke 90°', 0], ['move', 'gerakkan shoulder ke 45°', 0], ['wait', 'tunggu 1 detik', 0], ['move', 'gerakkan base ke 0°', 0]],
+                    notes: [['Tentukan posisi', 'Base menuju 90°, lalu shoulder menuju 45°.', [1, 2]], ['Beri jeda', 'Tambahkan waktu tunggu di antara gerakan.', [3]], ['Ubah arah', 'Arahkan base kembali ke posisi 0°.', [4]]] },
+                logika: { title: 'gerak bersyarat', label: 'Logika',
+                    blocks: [['hat', 'ketika program dimulai', 0], ['move', 'gerakkan base ke 120°', 0], ['cond', 'jika sudut base lebih dari 90°', 0], ['move', 'gerakkan gripper ke 10°', 1], ['move', 'gerakkan base ke 0°', 0]],
+                    notes: [['Gerakkan dulu', 'Base diputar ke 120°.', [1]], ['Periksa syarat', 'Robot membaca sudut base. Jika lebih dari 90°, blok di dalamnya dijalankan.', [2, 3]], ['Lanjutkan', 'Blok di luar syarat tetap berjalan: base kembali ke 0°.', [4]]] },
+                pengulangan: { title: 'gerak berulang', label: 'Pengulangan',
+                    blocks: [['hat', 'ketika program dimulai', 0], ['loop', 'ulangi 3 kali', 0], ['move', 'gerakkan base ke 90°', 1], ['wait', 'tunggu 1 detik', 1], ['move', 'gerakkan base ke 0°', 1]],
+                    notes: [['Mulai ulangan', 'Blok ulangi menjalankan isinya 3 kali berturut-turut.', [1]], ['Isi ulangan', 'Di setiap putaran: base ke 90°, tunggu, lalu kembali ke 0°.', [2, 3, 4]]] },
+            };
+            const catsEl = document.getElementById('demo-cats');
+            const blocksEl = document.getElementById('demo-blocks');
+            const notesEl = document.getElementById('demo-notes');
+            const titleEl = document.getElementById('demo-title');
+            if (!catsEl || !blocksEl || !notesEl) { return; }
+            let current = 'gerakan';
+            let activeNote = 0;
+
+            function paint() {
+                const demo = DEMOS[current];
+                titleEl.textContent = demo.title;
+                catsEl.textContent = '';
+                Object.keys(DEMOS).forEach(function (key) {
+                    const on = key === current;
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', on ? 'true' : 'false');
+                    b.className = 'shrink-0 text-left px-3.5 py-2.5 rounded-xl transition ' + (on ? 'bg-blue-100/80 text-blue-700' : 'text-slate-600 hover:bg-slate-100');
+                    b.textContent = '■ ' + DEMOS[key].label;
+                    b.addEventListener('click', function () { current = key; activeNote = 0; paint(); });
+                    catsEl.appendChild(b);
+                });
+                const lit = demo.notes[activeNote] ? demo.notes[activeNote][2] : [];
+                blocksEl.textContent = '';
+                demo.blocks.forEach(function (blk, i) {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'block w-full text-left text-white font-mono text-xs px-5 py-2.5 rounded-xl shadow-sm transition ' + KIND[blk[0]] +
+                        (blk[2] ? ' ml-6 w-[calc(100%-1.5rem)]' : '') + (lit.indexOf(i) >= 0 ? ' ring-4 ring-yellow-300' : ' opacity-90 hover:opacity-100');
+                    b.textContent = blk[1];
+                    b.addEventListener('click', function () {
+                        const at = demo.notes.findIndex(function (n) { return n[2].indexOf(i) >= 0; });
+                        if (at >= 0) { activeNote = at; paint(); }
+                    });
+                    blocksEl.appendChild(b);
+                });
+                notesEl.textContent = '';
+                demo.notes.forEach(function (n, i) {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'block w-full text-left rounded-xl px-3 py-2 transition ' + (i === activeNote ? 'bg-white shadow-sm ring-1 ring-blue-200' : 'hover:bg-white/60');
+                    const head = document.createElement('span');
+                    head.className = 'font-mono text-blue-600 font-bold';
+                    head.textContent = String(i + 1).padStart(2, '0') + ' · ' + n[0];
+                    const body = document.createElement('p');
+                    body.className = 'text-slate-500 mt-0.5';
+                    body.textContent = n[1];
+                    card.appendChild(head); card.appendChild(body);
+                    card.addEventListener('click', function () { activeNote = i; paint(); });
+                    notesEl.appendChild(card);
+                });
+            }
+            paint();
+        })();
+    </script>
 </body>
 </html>

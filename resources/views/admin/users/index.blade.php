@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ROBOLEARN | Kelola Pengguna</title>
+    @include('partials.head-icons')
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     <style>
@@ -19,60 +20,12 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased flex h-screen overflow-hidden">
 
-    <!-- SIDEBAR -->
-    <aside class="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col justify-between">
-        <div>
-            <div class="h-16 flex items-center px-6 border-b border-slate-100 gap-2">
-                <span class="material-symbols-outlined text-blue-600">precision_manufacturing</span>
-                <span class="font-bold text-sm tracking-widest text-slate-900">ROBO<span class="text-blue-600">LEARN</span></span>
-            </div>
-            <nav class="p-4 space-y-1">
-                <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-blue-600 rounded-xl font-medium text-xs transition">
-                    <span class="material-symbols-outlined text-base">dashboard</span> Kelola Robot &amp; Dokumen
-                </a>
-                <a href="{{ route('users.index') }}" class="flex items-center gap-3 px-4 py-2.5 bg-blue-50 text-blue-600 rounded-xl font-semibold text-xs transition">
-                    <span class="material-symbols-outlined text-base">group</span> Kelola Pengguna
-                </a>
-                <a href="{{ route('materi.index') }}" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-blue-600 rounded-xl font-medium text-xs transition">
-                    <span class="material-symbols-outlined text-base">menu_book</span> Lihat Materi (tampilan siswa)
-                </a>
-                <a href="{{ route('simulasi') }}" class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-blue-600 rounded-xl font-medium text-xs transition">
-                    <span class="material-symbols-outlined text-base">smart_toy</span> Ruang Simulasi
-                </a>
-            </nav>
-        </div>
-        <div class="p-4 border-t border-slate-100">
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="w-full flex items-center gap-2 px-4 py-2 text-red-600 hover:bg-red-50 rounded-xl font-semibold text-xs transition">
-                    <span class="material-symbols-outlined text-base">logout</span> Keluar Sistem
-                </button>
-            </form>
-        </div>
-    </aside>
+    @include('partials.panel.sidebar', ['active' => 'pengguna'])
 
     <!-- MAIN -->
-    <div class="flex-1 flex flex-col h-full overflow-y-auto">
-        <header class="h-16 bg-white/90 backdrop-blur-sm border-b border-slate-200 flex items-center justify-between px-4 md:px-8 sticky top-0 z-30 no-print gap-3">
-            <h1 class="min-w-0 truncate text-xs font-bold uppercase tracking-wider text-slate-500">
-                Administrator / <span class="text-slate-900">Kelola Pengguna</span>
-            </h1>
-            <span class="hidden sm:inline text-xs font-semibold text-slate-600 truncate">Halo, {{ Auth::user()->name }}</span>
-            <form method="POST" action="{{ route('logout') }}" class="md:hidden shrink-0">
-                @csrf
-                <button type="submit" aria-label="Keluar akun" title="Keluar akun" class="p-2 rounded-lg text-red-600 hover:bg-red-50">
-                    <span class="material-symbols-outlined text-xl">logout</span>
-                </button>
-            </form>
-        </header>
-
-        <!-- MENU MOBILE -->
-        <nav class="md:hidden no-print bg-white border-b border-slate-200 px-3 py-2 flex items-center gap-2 overflow-x-auto whitespace-nowrap text-xs font-semibold" aria-label="Menu utama">
-            <a href="{{ route('dashboard') }}" class="px-3 py-2 rounded-lg text-slate-600">Robot &amp; Dokumen</a>
-            <a href="{{ route('users.index') }}" class="px-3 py-2 rounded-lg bg-blue-50 text-blue-600">Pengguna</a>
-            <a href="{{ route('materi.index') }}" class="px-3 py-2 rounded-lg text-slate-600">Materi</a>
-            <a href="{{ route('simulasi') }}" class="px-3 py-2 rounded-lg text-slate-600">Simulasi</a>
-        </nav>
+    <div class="flex-1 min-w-0 flex flex-col h-full overflow-y-auto">
+        @include('partials.panel.topbar', ['crumb' => 'Kelola Pengguna', 'back' => route('dashboard'), 'backLabel' => 'Kembali ke Dashboard'])
+        @include('partials.panel.mobile-nav', ['active' => 'pengguna'])
 
         <main class="p-4 md:p-8 space-y-6">
             @if(session('success'))

@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="google" content="notranslate">
     <title>ROBOLEARN | Login Sistem</title>
+    @include('partials.head-icons')
     
     <!-- Tailwind CSS CDN & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />

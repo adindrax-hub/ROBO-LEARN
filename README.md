@@ -116,6 +116,27 @@ Akses aplikasi melalui browser di alamat: `http://127.0.0.1:8000`
 
 ---
 
+## 🖼️ Ikon tab (favicon)
+
+`public/favicon.ico` dibuat dari logo ROBO-LEARN asli; tag-nya ada di `resources/views/partials/head-icons.blade.php`. Tidak perlu hosting: berfungsi juga di `127.0.0.1:8000`. Logo di dalam halaman tidak diubah.
+
+## 🦾 Gerak halus
+
+Servo yang diperintah langsung ke sudut tujuan bergerak secepat motornya (kira-kira 300–600°/detik), mulai dan berhenti mendadak. Karena itu gerakan diubah menjadi lintasan **pelan-cepat-pelan** dengan batas kecepatan, baik di simulator (`public/js/robolearn-motion.js`) maupun di firmware (`firmware/robo_learn_esp32/motion.h`); keduanya memakai model yang sama sehingga yang tampil di layar sama dengan gerak robot. Pengaturan **Gerak halus**, **Kecepatan**, dan tombol **Berhenti** (juga tombol Esc) ada di bawah tab simulasi.
+
+```bash
+npm run test:js                 # tes mesin gerak + editor blok (Node)
+g++ -std=c++17 -O2 firmware/test/test_motion.cpp -o test_motion && ./test_motion   # tes motion.h (opsional)
+```
+
+## 🧩 Belajar Coding (editor blok)
+
+Tab **Belajar Coding** di `/simulasi`: susun blok (gerak, tunggu, jika, ulangi), jalankan di simulator (ikut ke ESP32 bila tersambung), lihat penjelasan, lalu salin/unduh kode Arduino. Kode ada di `public/js/robolearn-blocks.js`; tes logikanya:
+
+```bash
+npm run test:js
+```
+
 ## 🎨 Gaya (Tailwind)
 
 CSS dikompilasi statis ke `public/css/`. Setelah mengubah kelas Tailwind di file Blade, jalankan:
@@ -146,7 +167,16 @@ Peran: **admin** (semua fitur, termasuk kelola pengguna), **guru** (robot & doku
 Pin servo bawaan: Base 13, Shoulder 14, Elbow 26, Gripper 27. Beri daya servo dari sumber 5V terpisah dengan GND bersama.
 Halaman harus dibuka lewat `http://` (bukan `https://`) karena browser memblokir `ws://` dari halaman aman.
 
-Protokol JSON: browser → ESP32 `{"cmd":"servo","s":[b,s,e,g]}`; ESP32 → browser `{"type":"hello|telemetry","s":[...],"rssi":-55,"heap":..,"uptime":..}`.
+Protokol JSON (browser → ESP32):
+
+| Perintah | Fungsi |
+|----------|--------|
+| `{"cmd":"servo","s":[b,s,e,g]}` | ikuti target dengan halus (dipakai slider) |
+| `{"cmd":"move","s":[b,s,e,g],"ms":800,"ease":true}` | gerak berwaktu pelan-cepat-pelan (preset, makro, blok); robot menghitung lintasan sendiri |
+| `{"cmd":"stop"}` | berhenti di posisi saat ini (tombol Berhenti / Esc) |
+
+ESP32 → browser: `{"type":"hello"|"telemetry","s":[posisi saat ini],"moving":false,"rssi":-55,"heap":..,"uptime":..}`.
+Berkas `motion.h` harus satu folder dengan `robo_learn_esp32.ino`.
 
 ## ✅ Status Fitur
 
@@ -156,8 +186,8 @@ Protokol JSON: browser → ESP32 `{"cmd":"servo","s":[b,s,e,g]}`; ESP32 → brow
 | Kelola pengguna (admin), impor CSV, halaman materi siswa | Selesai (perlu diuji) |
 | Simulasi 4-axis, rekam & putar makro | Selesai |
 | Kendali WebSocket ke ESP32 | Diimplementasi, perlu diuji pada perangkat keras |
-| Pratinjau pemrograman blok (tab Belajar Coding) | Antarmuka statis, belum ada eksekusi blok |
-| Kompiler otomatis blok → kode | Belum ada |
+| Belajar Coding: editor blok (jalan di simulator, kode Arduino, simpan otomatis) | Selesai (diuji di browser; belum dengan ESP32) |
+| Kompilasi & unggah otomatis ke ESP32 | Belum ada (kode Arduino bisa disalin/diunduh) |
 
 ## 🧪 Pengujian
 ```bash

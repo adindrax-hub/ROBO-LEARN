@@ -7,7 +7,9 @@
         "dev": "vite",
         "css:public": "tailwindcss -c tailwind.public.config.cjs -i resources/css/tailwind-static.css -o public/css/robolearn-public.css --minify",
         "css:app": "tailwindcss -c tailwind.forms.config.cjs -i resources/css/tailwind-static.css -o public/css/robolearn-app.css --minify",
-        "css:build": "npm run css:public && npm run css:app"
+        "css:build": "npm run css:public && npm run css:app",
+        "test:blocks": "node --test tests/js/robolearn-blocks.test.cjs tests/js/robolearn-motion.test.cjs",
+        "test:js": "node --test tests/js/robolearn-blocks.test.cjs tests/js/robolearn-motion.test.cjs"
     },
     "devDependencies": {
         "@tailwindcss/forms": "^0.5.2",

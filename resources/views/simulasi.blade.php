@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ROBO-LEARN | Ruang Simulasi & Panduan Praktik</title>
+    @include('partials.head-icons')
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     <style>
@@ -13,9 +14,8 @@
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         
-        .arm-smooth {
-            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-        }
+        /* Animasi lengan kini ditentukan mesin gerak (robolearn-motion.js) agar sama dengan gerakan robot nyata. */
+        .arm-smooth { transition: none; }
     </style>
     <link rel="stylesheet" href="{{ asset('css/robolearn-public.css') }}?v={{ is_file(public_path('css/robolearn-public.css')) ? filemtime(public_path('css/robolearn-public.css')) : 0 }}">
 </head>
@@ -88,10 +88,31 @@
                 <span class="material-symbols-outlined text-base">gamepad</span> Gerakkan Robot (Manual)
             </button>
             <button onclick="switchTab('coding')" id="tab-btn-coding" class="flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-xs font-bold text-center leading-tight transition-all text-slate-500 hover:text-slate-800 hover:bg-slate-50">
-                <span class="material-symbols-outlined text-base">extension</span> Belajar Coding (Blockly)
+                <span class="material-symbols-outlined text-base">extension</span> Belajar Coding (Blok)
             </button>
             <button onclick="switchTab('panduan')" id="tab-btn-panduan" class="flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-xs font-bold text-center leading-tight transition-all text-slate-500 hover:text-slate-800 hover:bg-slate-50">
                 <span class="material-symbols-outlined text-base">menu_book</span> Panduan Praktik
+            </button>
+        </div>
+
+        <!-- KONTROL GERAK (selalu terlihat: dipakai tab Manual dan Belajar Coding) -->
+        <div role="group" aria-label="Pengaturan gerak"
+             class="mx-auto mt-3 flex max-w-4xl flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-[11px] font-semibold text-slate-500 shadow-sm">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <label class="flex cursor-pointer items-center gap-1.5" title="Matikan untuk melihat gerakan servo mentah: langsung ngebut, tanpa percepatan">
+                    <input id="smooth-toggle" type="checkbox" checked class="rounded border-slate-300 text-blue-600"> Gerak halus
+                </label>
+                <label class="flex items-center gap-1.5">Kecepatan
+                    <select id="move-speed" aria-label="Kecepatan gerak" class="rounded-lg border border-slate-200 px-1.5 py-1 text-[11px] outline-none focus:border-blue-500">
+                        <option value="45">Lambat</option>
+                        <option value="90" selected>Normal</option>
+                        <option value="180">Cepat</option>
+                    </select>
+                </label>
+            </div>
+            <button type="button" onclick="emergencyStop()" aria-label="Berhenti darurat" title="Berhenti darurat (tombol Esc)"
+                    class="inline-flex items-center gap-1 rounded-lg bg-red-600 px-3 py-1.5 font-bold text-white transition hover:bg-red-700">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">stop_circle</span> Berhenti
             </button>
         </div>
     </div>
@@ -106,7 +127,7 @@
                 <!-- KOLOM KIRI (Visualisasi SVG Kinematik & Perekam Makro) -->
                 <div class="lg:col-span-7 space-y-6">
                     <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-                        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between text-xs font-bold text-slate-700">
+                        <div class="px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-700">
                             <span class="flex items-center gap-2">
                                 <span class="material-symbols-outlined text-blue-600">visibility</span> Gambar Gerakan Lengan Robot
                             </span>
@@ -265,31 +286,23 @@
             </div>
 
             <!-- TAB 2: BELAJAR CODING (BLOCKLY) -->
-            <div id="tab-coding" class="hidden h-[70vh] bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex">
-                <div class="w-64 bg-slate-100 border-r border-slate-200 flex flex-col py-2">
-                    <div class="px-4 py-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Kategori Blok</div>
-                    <button class="flex items-center gap-3 px-4 py-2.5 bg-slate-200/70 border-l-4 border-slate-500 text-slate-700 text-xs font-bold text-left">
-                        <div class="w-3 h-3 rounded-full bg-slate-400"></div> Setup & Loop
-                    </button>
-                    <button class="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-200/50 border-l-4 border-transparent text-slate-600 text-xs font-medium text-left transition">
-                        <div class="w-3 h-3 rounded-full bg-emerald-500"></div> Gerakan Robot
-                    </button>
-                    <button class="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-200/50 border-l-4 border-transparent text-slate-600 text-xs font-medium text-left transition">
-                        <div class="w-3 h-3 rounded-full bg-cyan-500"></div> Sistem WiFi
-                    </button>
-                </div>
-                <div class="flex-1 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9IiNlMmU4ZjAiLz48L3N2Zz4=')] relative">
-                    <div class="absolute top-8 left-8">
-                        <div class="bg-slate-600 rounded-lg p-4 w-72 shadow-md text-white font-mono text-xs border-b-4 border-slate-700">
-                            <div class="flex items-center gap-2 mb-2 font-bold"><span class="material-symbols-outlined text-sm">settings</span> STRUKTUR PROGRAM ESP32</div>
-                            <div class="bg-slate-500 rounded p-2 mb-2 ml-4">Setup (Jalankan Sekali)</div>
-                            <div class="bg-slate-500 rounded p-2 ml-4">Loop (Jalankan Berulang)</div>
-                        </div>
+            <!-- TAB 2: BELAJAR CODING (editor blok yang bisa dijalankan) -->
+            <div id="tab-coding" class="hidden">
+                <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/80 px-4 py-3">
+                        <h2 class="flex items-center gap-2 text-sm font-bold text-slate-900">
+                            <span class="material-symbols-outlined text-base text-blue-600">widgets</span>
+                            Belajar Coding
+                            <span class="font-normal text-slate-400">/ susun blok, jalankan di simulator</span>
+                        </h2>
+                        <span class="font-mono text-[11px] font-semibold uppercase text-slate-400">Robot ikut bergerak bila ESP32 tersambung</span>
+                    </div>
+                    <div id="blocks-app" class="min-h-[60vh]">
+                        <p class="p-6 text-sm text-slate-500">Memuat editor blok… (aktifkan JavaScript)</p>
                     </div>
                 </div>
             </div>
 
-            <!-- TAB 3: PANDUAN PRAKTIK -->
             <div id="tab-panduan" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8">
                     <div class="flex items-center gap-2 text-sm font-bold text-slate-800 mb-6 border-b border-slate-100 pb-4">
@@ -307,8 +320,20 @@
     </main>
 
     <!-- LOGIKA JAVASCRIPT & AUTO TAB SWITCH VIA HASH -->
+    <script src="{{ asset('js/robolearn-motion.js') }}?v={{ is_file(public_path('js/robolearn-motion.js')) ? filemtime(public_path('js/robolearn-motion.js')) : 0 }}"></script>
+    <script src="{{ asset('js/robolearn-blocks.js') }}?v={{ is_file(public_path('js/robolearn-blocks.js')) ? filemtime(public_path('js/robolearn-blocks.js')) : 0 }}"></script>
     <script>
-        let servoState = [90, 90, 90, 48];
+        let servoState = [90, 90, 90, 48];      // sudut PERINTAH (target): yang tampil di slider dan label
+        let servoActual = servoState.slice();   // sudut yang digambar: hasil mesin gerak (sama dengan perilaku robot)
+        let macroToken = 0;                     // dinaikkan untuk menghentikan putar makro
+        let blocksApp = null;
+
+        const motion = new RoboMotion.Motion({
+            angles: servoState,
+            now: () => performance.now(),
+            schedule: (fn) => requestAnimationFrame(fn),
+            onFrame: (angles) => { servoActual = angles; renderKinematicVisual(); },
+        });
         let savedSteps = [];
         let isConnected = false;
 
@@ -321,6 +346,17 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             renderKinematicVisual();
+
+            // Editor blok "Belajar Coding": gerakan blok memakai jalur yang sama dengan slider (ikut terkirim ke ESP32)
+            if (window.RoboBlocks) {
+                blocksApp = RoboBlocks.init({
+                    root: document.getElementById('blocks-app'),
+                    getAngle: (servo) => servoState[servo],
+                    getAngles: () => servoState.slice(),
+                    moveTo: (targets) => moveAll(targets),
+                    onStop: () => haltMotion(),
+                });
+            }
             
             // CEK HASH URL UNTUK PINDAH TAB OTOMATIS (misal: /simulasi#panduan)
             if (window.location.hash === '#panduan') {
@@ -347,26 +383,65 @@
             document.getElementById('tab-btn-' + tabId).className = TAB_ACTIVE;
         }
 
+        function syncControl(index) {
+            document.getElementById(`val-s${index}`).innerText = servoState[index] + '°';
+            document.getElementById(`slider-s${index}`).value = servoState[index];
+        }
+
+        const clampAngle = (v) => Math.min(180, Math.max(0, parseInt(v, 10) || 0));
+
+        // Slider dan tombol +/-: lengan mengikuti target dengan halus (robot melakukan hal yang sama di firmware)
         function updateServo(index, val) {
-            val = parseInt(val);
-            servoState[index] = val;
-            document.getElementById(`val-s${index}`).innerText = val + '°';
-            document.getElementById(`slider-s${index}`).value = val;
-            renderKinematicVisual();
+            servoState[index] = clampAngle(val);
+            syncControl(index);
+            motion.setSmooth(document.getElementById('smooth-toggle').checked);
+            motion.setTarget(index, servoState[index]);
             queueSend();
         }
 
         function adjustServo(index, delta) {
-            let newVal = Math.min(180, Math.max(0, servoState[index] + delta));
-            updateServo(index, newVal);
+            updateServo(index, servoState[index] + delta);
+        }
+
+        // Gerak berwaktu ke semua sendi (preset, makro, blok): pelan-cepat-pelan, kecepatan puncak dibatasi.
+        // Mengembalikan Promise: 'done' | 'stopped' | 'interrupted'.
+        function moveAll(targets, ms) {
+            const t = targets.map(clampAngle);
+            const smooth = document.getElementById('smooth-toggle').checked;
+            motion.setSmooth(smooth);
+            const maxDelta = Math.max(...t.map((v, i) => Math.abs(v - servoActual[i])));
+            const speed = parseInt(document.getElementById('move-speed').value, 10) || 90;
+            const duration = ms !== undefined ? ms
+                : (smooth ? RoboMotion.durationFor(maxDelta, speed) : Math.max(20, (maxDelta / motion.cfg.rawSpeed) * 1000));
+            t.forEach((v, i) => { servoState[i] = v; syncControl(i); });
+            sendMove(t, duration, smooth);
+            return motion.moveTo(t, duration);
         }
 
         function setPreset(s0, s1, s2, s3) {
-            updateServo(0, s0);
-            updateServo(1, s1);
-            updateServo(2, s2);
-            updateServo(3, s3);
+            return moveAll([s0, s1, s2, s3]);
         }
+
+        // Samakan tampilan dengan posisi robot tanpa animasi (mis. saat baru tersambung)
+        function snapTo(angles) {
+            angles.forEach((v, i) => { servoState[i] = clampAngle(v); syncControl(i); });
+            motion.reset(servoState);
+        }
+
+        // Berhenti di posisi sekarang: hentikan gerak, makro, dan beri tahu robot.
+        function haltMotion() {
+            macroToken += 1;
+            motion.stop();
+            motion.angles.forEach((v, i) => { servoState[i] = clampAngle(Math.round(v)); syncControl(i); });
+            clearTimeout(sendTimer); sendTimer = null;
+            if (socket && socket.readyState === WebSocket.OPEN) { socket.send(JSON.stringify({ cmd: 'stop' })); }
+        }
+
+        function emergencyStop() {
+            if (blocksApp) { blocksApp.stop(); }
+            haltMotion();
+        }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { emergencyStop(); } });
 
         function renderKinematicVisual() {
             const baseGroup = document.getElementById('arm-base');
@@ -375,16 +450,16 @@
             const clawLeft = document.getElementById('claw-left');
             const clawRight = document.getElementById('claw-right');
 
-            const angleBase = (servoState[0] - 90) * 0.2;
+            const angleBase = (servoActual[0] - 90) * 0.2;
             baseGroup.setAttribute('transform', `translate(200, 270) rotate(${angleBase})`);
 
-            const angleShoulder = servoState[1] - 90;
+            const angleShoulder = servoActual[1] - 90;
             shoulderGroup.setAttribute('transform', `translate(0, -10) rotate(${angleShoulder})`);
 
-            const angleElbow = servoState[2] - 90;
+            const angleElbow = servoActual[2] - 90;
             elbowGroup.setAttribute('transform', `translate(0, -90) rotate(${angleElbow})`);
 
-            const clawGap = (servoState[3] / 180) * 15;
+            const clawGap = (servoActual[3] / 180) * 15;
             clawLeft.setAttribute('transform', `translate(${-clawGap}, 0)`);
             clawRight.setAttribute('transform', `translate(${clawGap}, 0)`);
         }
@@ -422,15 +497,18 @@
 
         async function playSteps() {
             if (savedSteps.length === 0) return;
-            const delay = parseInt(document.getElementById('speed-select').value);
-            const isLoop = document.getElementById('loop-check').checked;
+            const token = ++macroToken;                       // memutar ulang membatalkan putaran sebelumnya
+            const interval = parseInt(document.getElementById('speed-select').value, 10);
 
             do {
-                for (let step of savedSteps) {
-                    setPreset(step[0], step[1], step[2], step[3]);
-                    await new Promise(r => setTimeout(r, delay));
+                for (const step of savedSteps) {
+                    if (token !== macroToken) return;
+                    const t0 = performance.now();
+                    if ((await moveAll(step)) !== 'done' || token !== macroToken) return;
+                    const rest = interval - (performance.now() - t0);
+                    if (rest > 0) await new Promise(r => setTimeout(r, rest));
                 }
-            } while (document.getElementById('loop-check').checked && savedSteps.length > 0);
+            } while (token === macroToken && document.getElementById('loop-check').checked && savedSteps.length > 0);
         }
 
         function isValidHost(host) {
@@ -464,17 +542,21 @@
             }, WS_SEND_INTERVAL_MS);
         }
 
+        // Gerak berwaktu dikirim sebagai SATU perintah; robot menghitung lintasannya sendiri (tidak terpengaruh jitter WiFi).
+        function sendMove(targets, ms, smooth) {
+            clearTimeout(sendTimer); sendTimer = null;        // batalkan kiriman slider yang tertunda
+            if (socket && socket.readyState === WebSocket.OPEN) {
+                socket.send(JSON.stringify({ cmd: 'move', s: targets, ms: Math.round(ms), ease: smooth }));
+            }
+        }
+
         function handleRobotMessage(raw) {
             let msg;
             try { msg = JSON.parse(raw); } catch (e) { console.warn('Pesan ESP32 bukan JSON:', raw); return; }
 
             // Saat tersambung, ikuti posisi servo robot agar robot tidak melompat
             if (msg.type === 'hello' && Array.isArray(msg.s) && msg.s.length === 4) {
-                applyingRemote = true;
-                try {
-                    const a = msg.s.map(v => Math.min(180, Math.max(0, parseInt(v, 10) || 0)));
-                    setPreset(a[0], a[1], a[2], a[3]);
-                } finally { applyingRemote = false; }
+                snapTo(msg.s);
             }
             if (typeof msg.rssi === 'number') {
                 document.getElementById('conn-text').innerText = `Terhubung · ${msg.rssi} dBm`;
